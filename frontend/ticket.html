@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | CampusDesk ICT</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        :root{--side:#0f2933;--active:#1b4353;--teal:#14b8a6;--bg:#f4f7f9;--line:#e2e8f0;--ink:#18313b;--muted:#819099}
+        *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
+        [hidden]{display:none!important}
+        .sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:var(--side);color:#d9e5e8;display:flex;flex-direction:column;padding:17px 13px 15px;z-index:5}
+        .brand{display:flex;align-items:center;gap:11px;padding:3px 9px 22px;color:white;font-size:16px;font-weight:850;letter-spacing:-.035em;text-decoration:none}.brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--teal);color:#083b3d}.brand-icon svg{width:20px;height:20px}
+        .nav-label{margin:6px 10px 8px;color:#88a0a8;font-size:9px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.nav,.quick{display:grid;gap:4px}.nav a,.quick a{display:flex;align-items:center;gap:12px;min-height:38px;padding:9px 11px;border-radius:8px;color:#b9c9ce;text-decoration:none;font-size:12px;font-weight:650;transition:background .15s,color .15s}.nav a svg,.quick a svg{width:16px;height:16px;flex:none;stroke:currentColor}.nav a:hover,.quick a:hover{background:#173a46;color:#fff}.nav a.active{background:var(--active);color:var(--teal)}.nav-sep{height:1px;margin:13px 8px;background:#ffffff17}
+        .sidebar-spacer{flex:1}.mini-health{margin:12px 2px 0;padding:13px 12px;border:1px solid #ffffff17;border-radius:11px;background:#ffffff08}.mini-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;color:#e5eff0;font-size:10px;font-weight:800}.live-dot{width:7px;height:7px;border-radius:50%;background:#34d399}.mini-service{display:flex;justify-content:space-between;gap:6px;padding:5px 0;color:#b2c4c9;font-size:9px}.mini-service strong{color:#6ee7c4;font-size:9px}.mini-service strong.Degraded{color:#fcd36b}.mini-service strong.Offline{color:#fda4af}
+        .main-area{min-height:100vh;margin-left:248px}.topbar{position:sticky;top:0;z-index:4;min-height:66px;padding:0 27px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px}.search{position:relative;flex:1;max-width:360px}.search svg{position:absolute;left:12px;top:11px;width:16px;height:16px;color:#99a6ac}.search input{width:100%;height:37px;padding:0 12px 0 36px;border:1px solid #e6ebef;border-radius:8px;background:#fafcfd;font:inherit;font-size:11px;outline:none}.search input:focus{border-color:#8ad9cf;box-shadow:0 0 0 3px #14b8a614}
+        .top-services{display:flex;align-items:center;justify-content:center;gap:7px;flex:1}.top-pill{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e8edef;border-radius:99px;color:#62757d;background:#fff;font-size:9px;white-space:nowrap}.top-pill i{width:6px;height:6px;border-radius:50%;background:#2fbd8b}.top-pill i.Degraded{background:#f1ab35}.top-pill i.Offline{background:#e75868}
+        .profile{display:flex;align-items:center;gap:9px;margin-left:auto;white-space:nowrap}.avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#c9f1e9;color:#087c73;font-size:11px;font-weight:900}.profile-name{font-size:11px;font-weight:800}.profile-role{margin-top:2px;color:#85949a;font-size:9px}.button{border:0;border-radius:7px;padding:9px 12px;background:#138e86;color:white;font-size:10px;font-weight:800;cursor:pointer}.button:hover{background:#0d766f}
+        .content{max-width:1500px;margin:auto;padding:24px 27px 38px}.eyebrow{margin:0 0 5px;color:#159b90;font-size:9px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.back{display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;color:#4e6a73;font-size:10px;font-weight:750;text-decoration:none}.back:hover{color:#128f87}.page-title{margin:0;font-size:23px;letter-spacing:-.04em}.page-subtitle{margin:5px 0 17px;color:#85949a;font-size:10px}
+        .detail-layout{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);gap:14px;align-items:start}.panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 2px 7px #18313b06}.panel h2{margin:0;font-size:13px;font-weight:850}.panel-caption{margin-top:4px;color:#94a0a5;font-size:9px}
+        .ticket-code{margin:15px 0 5px;color:#138f86;font-size:10px;font-weight:850;letter-spacing:.12em}.ticket-title{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.035em}.ticket-status{display:inline-block;margin-top:12px;padding:6px 9px;border-radius:99px;background:#e6f7f3;color:#10877d;font-size:9px;font-weight:850}.ticket-status.progress{background:#fff3dc;color:#ad7418}.ticket-status.resolved{background:#e7f2f8;color:#276485}
+        .specs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:19px;padding-top:16px;border-top:1px solid #edf1f2}.spec-label{color:#8a989d;font-size:8px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.spec-value{margin-top:5px;color:#354b53;font-size:11px;font-weight:750}.priority{display:inline-block;padding:4px 7px;border-radius:99px;background:#fff2db;color:#a86f19;font-size:9px;font-weight:800}.priority.High{background:#ffe5e1;color:#c24e42}.priority.Low{background:#e5f5fb;color:#257b96}
+        .description{margin-top:18px;padding-top:15px;border-top:1px solid #edf1f2}.description p{margin:7px 0 0;color:#62747b;font-size:11px;line-height:1.7;white-space:pre-wrap}
+        .conversation{min-height:450px;display:flex;flex-direction:column}.thread{display:grid;gap:9px;max-height:430px;overflow:auto;margin-top:14px;padding-right:2px}.comment{max-width:92%;padding:11px 12px;border:1px solid #e7edef;border-radius:10px 10px 10px 3px;background:#f8fafb}.comment.staff{justify-self:end;border-color:#c8eee8;border-radius:10px 10px 3px 10px;background:#effbf9}.comment-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#53656c;font-size:9px;font-weight:800}.comment-head time{color:#98a3a8;font-size:8px;font-weight:500}.comment-text{margin:7px 0 0;color:#42575f;font-size:10px;line-height:1.6;white-space:pre-wrap}.empty{padding:27px 10px;color:#89979d;text-align:center;font-size:10px}
+        .comment-form{margin-top:auto;padding-top:13px}.comment-form textarea{display:block;width:100%;min-height:65px;padding:10px;border:1px solid #dfe7ea;border-radius:8px;resize:vertical;font:inherit;font-size:10px;outline:none}.comment-form textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #14b8a616}.form-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.message{color:#13866e;font-size:9px}.message.error{color:#bd3e50}
+        @media(max-width:1150px){.top-pill span:last-child{display:none}.top-services{flex:.7}}
+        @media(max-width:950px){.sidebar{width:72px;padding:15px 8px}.main-area{margin-left:72px}.brand{justify-content:center;padding:4px 0 20px}.brand-name,.nav-label,.nav-text,.quick-text,.mini-service span:first-child{display:none}.nav a,.quick a{justify-content:center;padding:10px 5px}.nav a svg,.quick a svg{width:18px;height:18px}.mini-health{padding:10px 7px}.mini-title{justify-content:center}.topbar{padding:0 15px;gap:10px}.top-services{display:none}.content{padding:20px 15px}}
+        @media(max-width:700px){.detail-layout{grid-template-columns:1fr}.topbar{min-height:58px}.profile-name,.profile-role{display:none}.content{padding:16px 11px}.conversation{min-height:360px}}
+        @media(max-width:390px){.sidebar{width:58px}.main-area{margin-left:58px}.content{padding-left:8px;padding-right:8px}.panel{padding:14px}}
+        .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+        .sidebar{position:sticky;inset:auto;top:0;height:100vh;transform:none;transition:transform .24s ease;z-index:50}
+        .main-area{min-width:0;margin-left:0}
+        .sidebar-backdrop,.sidebar-close,.menu-toggle,.profile-first{display:none}
+        .menu-toggle{width:44px;height:44px;min-width:44px;align-items:center;justify-content:center;border:1px solid #e4eaed;border-radius:9px;background:#fff;color:#23434c;font-size:23px;line-height:1;cursor:pointer}
+        .sidebar-close{width:44px;height:44px;align-items:center;justify-content:center;margin:0 0 8px auto;border:1px solid #ffffff24;border-radius:9px;background:#ffffff0b;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+        .profile-first{font-size:11px;font-weight:800}
+        @media(max-width:1023px){
+            .app{display:block}.sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,88vw);height:100dvh;padding:14px 13px 15px;overflow-y:auto;transform:translateX(-105%);transition:transform .24s ease;z-index:50}.sidebar.drawer-open{transform:translateX(0)}
+            .sidebar .brand{justify-content:flex-start;padding:4px 9px 18px}.sidebar .brand-name,.sidebar .nav-label,.sidebar .nav-text,.sidebar .quick-text,.sidebar .mini-service span:first-child{display:block}
+            .sidebar .nav a,.sidebar .quick a{justify-content:flex-start;padding:10px 11px;min-height:44px}.sidebar .mini-health{padding:13px 12px}.sidebar .mini-title{justify-content:space-between}
+            .sidebar-backdrop{display:block;position:fixed;inset:0;z-index:49;border:0;background:#0f172a80;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}.sidebar-backdrop.drawer-open{opacity:1;visibility:visible}.sidebar-close{display:flex}.main-area{margin-left:0}
+            .topbar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px;min-height:0}.menu-toggle{display:flex}.search{width:100%;max-width:none;min-width:0}.search input{height:44px;font-size:16px}
+            .top-services{display:flex;grid-column:1/-1;justify-content:flex-start;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;padding:2px 0 5px;overscroll-behavior-x:contain}.top-pill{flex:none}
+            .profile{gap:7px;margin-left:0}.profile-name,.profile-role{display:none}.profile-first{display:block;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile .button{min-height:44px;padding:9px 10px}
+            .detail-layout{grid-template-columns:1fr}.comment-form textarea,.comment-form button,.button{min-height:44px}.comment-form textarea{font-size:16px}body.drawer-open{overflow:hidden}
+        }
+        @media(min-width:640px) and (max-width:1023px){.content{padding:24px}}
+        @media(max-width:639px){.content{padding:17px 14px 28px}.page-title{font-size:21px}.panel{padding:15px}.specs{gap:11px}.comment-form textarea{min-height:96px;font-size:16px}.comment-form button,.logout,.button{min-height:44px}.detail-value{font-size:14px}}
+        @media(min-width:1024px){.sidebar{position:sticky;inset:auto;top:0;transform:none}.sidebar-backdrop,.sidebar-close,.menu-toggle{display:none!important}.topbar{display:flex}.detail-layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+        @media(min-width:1280px){.content{padding-left:32px;padding-right:32px}}
+    </style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close navigation">&times;</button>
+        <a id="brand-link" class="brand" href="dashboard.html"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5 9.2 18 20 6"/></svg></span><span class="brand-name">CampusDesk ICT</span></a>
+        <p class="nav-label">Workspace</p><nav class="nav">
+            <a id="dashboard-link" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-text">Dashboard</span></a>
+            <a class="active" href="#ticket-detail"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 4h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 1 2-2Z"/><path d="M13 8v2m0 4v2"/></svg><span class="nav-text">Ticket Details</span></a>
+        </nav>
+        <div class="nav-sep"></div><p class="nav-label">Quick Actions</p><div class="quick">
+            <a href="dashboard.html#new-ticket"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span class="quick-text">Report Issue</span></a>
+            <a id="qr-nav" href="qr-generator.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v2m-3 3h3v2"/></svg><span class="quick-text">QR Tag Generator</span></a>
+        </div>
+        <div class="sidebar-spacer"></div><section class="mini-health" hidden><div class="mini-title"><span>Live Campus Status</span><i class="live-dot"></i></div><div id="sidebar-services"><div class="mini-service"><span>Checking...</span></div></div></section>
+    </aside>
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+    <div class="main-area">
+        <header class="topbar"><button id="sidebar-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">&#9776;</button><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="global-search" type="search" placeholder="Search tickets, labs, assets..."></label><div id="top-services" class="top-services" hidden><span class="top-pill">Loading service health...</span></div><div class="profile"><span id="avatar" class="avatar">CD</span><div><div id="user-first-name" class="profile-first"></div><div id="user-name" class="profile-name"></div><div id="user-role" class="profile-role"></div></div><button id="logout" class="button" type="button">Logout</button></div></header>
+        <main class="content">
+            <a id="back-link" class="back" href="dashboard.html">&larr; Back to Dashboard</a>
+            <p class="eyebrow">Campus ICT Support</p><h1 class="page-title">Ticket Details &amp; Discussion</h1><p class="page-subtitle">Review specifications and keep the conversation moving.</p>
+            <div class="detail-layout">
+                <article id="ticket-detail" class="panel"><div class="panel-caption">Loading ticket...</div></article>
+                <section class="panel conversation">
+                    <div class="panel-head"><div><h2>Technician &amp; Student Discussion</h2><p class="panel-caption">Comments and service updates</p></div><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg></span></div>
+                    <div id="comments-list" class="thread"><div class="empty">Loading discussion...</div></div>
+                    <form id="comment-form" class="comment-form"><textarea id="comment-text" maxlength="3000" required placeholder="Write a reply..."></textarea><div class="form-row"><span id="comment-status" class="message" role="status"></span><button id="comment-submit" class="button" type="submit">Send message</button></div></form>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+<script>
+    const API_URL=`http://${window.location.hostname}:5000/api`;
+    const sidebar=document.querySelector(".sidebar"),backdrop=document.getElementById("sidebar-backdrop"),toggle=document.getElementById("sidebar-toggle");
+    function closeDrawer(){sidebar.classList.remove("drawer-open");backdrop.classList.remove("drawer-open");document.body.classList.remove("drawer-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation")}
+    function openDrawer(){sidebar.classList.add("drawer-open");backdrop.classList.add("drawer-open");document.body.classList.add("drawer-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation")}
+    toggle.addEventListener("click",()=>sidebar.classList.contains("drawer-open")?closeDrawer():openDrawer());document.getElementById("sidebar-close").addEventListener("click",closeDrawer);backdrop.addEventListener("click",closeDrawer);
+    sidebar.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{if(innerWidth<1024)closeDrawer()}));document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDrawer()});window.addEventListener("resize",()=>{if(innerWidth>=1024)closeDrawer()});
+    function getUser(){try{return JSON.parse(localStorage.getItem("campusUser"))}catch{localStorage.removeItem("campusUser");return null}}
+    function api(path,options={}){return fetch(`${API_URL}${path}`,{...options,headers:{...(options.body?{"Content-Type":"application/json"}:{}),...options.headers}}).then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||`Request failed (${response.status})`);return data})}
+    function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+    const user=getUser();
+    if(!user?.id||!user.role){location.replace("index.html")}else{
+        const name=user.full_name||user.email;document.getElementById("user-name").textContent=name;document.getElementById("user-first-name").textContent=name.split(" ")[0];document.getElementById("user-role").textContent=user.role;document.getElementById("avatar").textContent=name.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+        const dashboardTarget=user.role==="admin"?"admin.html":"dashboard.html";document.getElementById("back-link").href=dashboardTarget;document.getElementById("brand-link").href=dashboardTarget;document.getElementById("dashboard-link").href=dashboardTarget;if(user.role!=="admin")document.getElementById("qr-nav").style.display="none";
+        document.getElementById("logout").addEventListener("click",()=>{localStorage.clear();location.href="index.html"});
+        const id=new URLSearchParams(location.search).get("id"),detail=document.getElementById("ticket-detail"),comments=document.getElementById("comments-list"),form=document.getElementById("comment-form");
+        async function loadServices(){try{const services=await api("/services");document.getElementById("top-services").innerHTML=services.slice(0,3).map(s=>`<span class="top-pill"><i class="dot ${escapeHTML(s.status)}"></i><span>${escapeHTML(s.service_name.replace("Campus ",""))}</span></span>`).join("");document.getElementById("sidebar-services").innerHTML=services.map(s=>`<div class="mini-service"><span>${escapeHTML(s.service_name)}</span><strong class="${escapeHTML(s.status)}">${escapeHTML(s.status)}</strong></div>`).join("")}catch(error){document.getElementById("top-services").textContent="Service status unavailable";document.getElementById("sidebar-services").textContent=error.message}}
+        async function loadTicket(){const t=await api(`/tickets/${encodeURIComponent(id)}`);const state=t.status==="Resolved"?"resolved":t.status==="In Progress"?"progress":"";detail.innerHTML=`<div class="panel-head"><h2>Ticket specifications</h2><span class="ticket-status ${state}">${escapeHTML(t.status)}</span></div><div class="ticket-code">${escapeHTML(t.ticket_code)}</div><h2 class="ticket-title">${escapeHTML(t.title)}</h2><div class="specs"><div><div class="spec-label">Location</div><div class="spec-value">${escapeHTML(t.location)}</div></div><div><div class="spec-label">Category</div><div class="spec-value">${escapeHTML(t.category)}</div></div><div><div class="spec-label">Priority</div><div class="spec-value"><span class="priority ${escapeHTML(t.priority)}">${escapeHTML(t.priority)}</span></div></div><div><div class="spec-label">Status</div><div class="spec-value">${escapeHTML(t.status)}</div></div><div><div class="spec-label">Submitted by</div><div class="spec-value">${escapeHTML(t.full_name||"Campus user")}</div></div><div><div class="spec-label">Created</div><div class="spec-value">${escapeHTML(t.created_at)}</div></div></div><div class="description"><div class="spec-label">Description</div><p>${escapeHTML(t.description)}</p></div>`}
+        async function loadComments(){const data=await api(`/tickets/${encodeURIComponent(id)}/comments`);comments.innerHTML=data.length?data.map(c=>`<article class="comment ${c.role==="admin"?"staff":""}"><div class="comment-head"><span>${escapeHTML(c.full_name)} <span style="font-weight:500;color:#96a1a6">(${escapeHTML(c.role)})</span></span><time>${escapeHTML(c.created_at)}</time></div><p class="comment-text">${escapeHTML(c.message)}</p></article>`).join(""):'<div class="empty">No comments yet. Start the discussion below.</div>'}
+        if(!id||!/^\d+$/.test(id)){detail.innerHTML='<div class="message error">A valid ticket ID is required.</div>';comments.innerHTML="";form.hidden=true}
+        else{
+            Promise.all([loadTicket(),loadComments()]).catch(error=>{detail.innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;comments.innerHTML='<div class="empty">Ticket discussion is unavailable.</div>';form.hidden=true});
+            form.addEventListener("submit",async event=>{event.preventDefault();const button=document.getElementById("comment-submit"),status=document.getElementById("comment-status");button.disabled=true;status.textContent="";status.className="message";try{await api(`/tickets/${encodeURIComponent(id)}/comments`,{method:"POST",body:JSON.stringify({user_id:user.id,message:document.getElementById("comment-text").value.trim()})});form.reset();status.textContent="Message sent.";await loadComments()}catch(error){status.textContent=error.message;status.className="message error"}finally{button.disabled=false}});
+        }
+        document.getElementById("global-search").addEventListener("keydown",event=>{if(event.key==="Enter"&&user.role==="admin")location.href=`admin.html?search=${encodeURIComponent(event.target.value)}#all-tickets`});
+        if(user.role==="admin"){
+            document.querySelector(".mini-health").hidden=false;
+            document.getElementById("top-services").hidden=false;
+            loadServices();
+        }
+    }
+</script>
+</body>
+</html>

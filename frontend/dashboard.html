@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CampusDesk ICT</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        :root{--side:#0f2933;--active:#1b4353;--teal:#14b8a6;--bg:#f4f7f9;--line:#e2e8f0;--ink:#18313b;--muted:#819099;--white:#fff}
+        *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
+        .app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:var(--side);color:#d9e5e8;display:flex;flex-direction:column;padding:17px 13px 15px;z-index:5}
+        .brand{display:flex;align-items:center;gap:11px;padding:3px 9px 22px;color:white;font-size:16px;font-weight:850;letter-spacing:-.035em}
+        .brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--teal);color:#083b3d}.brand-icon svg{width:20px;height:20px}
+        .nav-label{margin:6px 10px 8px;color:#88a0a8;font-size:9px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+        .nav{display:grid;gap:4px}.nav a,.quick a{display:flex;align-items:center;gap:12px;min-height:38px;padding:9px 11px;border-radius:8px;color:#b9c9ce;text-decoration:none;font-size:12px;font-weight:650;transition:background .15s,color .15s}
+        .nav a svg,.quick a svg{width:16px;height:16px;flex:none;stroke:currentColor}.nav a:hover,.quick a:hover{background:#173a46;color:#fff}.nav a.active{background:var(--active);color:var(--teal)}
+        .nav-sep{height:1px;margin:13px 8px;background:#ffffff17}.quick{display:grid;gap:3px}.quick a{min-height:35px;font-size:11px}
+        .sidebar-spacer{flex:1}.mini-health{margin:12px 2px 0;padding:13px 12px;border:1px solid #ffffff17;border-radius:11px;background:#ffffff08}
+        .mini-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;color:#e5eff0;font-size:10px;font-weight:800}.live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px #34d39920}
+        .mini-service{display:flex;justify-content:space-between;gap:6px;padding:5px 0;color:#b2c4c9;font-size:9px}.mini-service strong{color:#6ee7c4;font-size:9px;font-weight:700}.mini-service strong.Degraded{color:#fcd36b}.mini-service strong.Offline{color:#fda4af}
+        .main-area{min-height:100vh;margin-left:248px}.topbar{position:sticky;top:0;z-index:4;min-height:66px;padding:0 27px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px}
+        .search{position:relative;flex:1;max-width:360px}.search svg{position:absolute;left:12px;top:11px;width:16px;height:16px;color:#99a6ac}
+        .search input{width:100%;height:37px;padding:0 12px 0 36px;border:1px solid #e6ebef;border-radius:8px;background:#fafcfd;color:var(--ink);font:inherit;font-size:11px;outline:none}.search input:focus{border-color:#8ad9cf;box-shadow:0 0 0 3px #14b8a614}
+        .top-services{display:flex;align-items:center;justify-content:center;gap:7px;flex:1}.top-pill{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e8edef;border-radius:99px;color:#62757d;background:#fff;font-size:9px;white-space:nowrap}.top-pill .dot{width:6px;height:6px;border-radius:50%;background:#2fbd8b}.top-pill .dot.Degraded{background:#f1ab35}.top-pill .dot.Offline{background:#e75868}
+        .profile{display:flex;align-items:center;gap:9px;margin-left:auto;white-space:nowrap}.avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#c9f1e9;color:#087c73;font-size:11px;font-weight:900}.profile-name{font-size:11px;font-weight:800}.profile-role{margin-top:2px;color:#85949a;font-size:9px}
+        .content{max-width:1500px;margin:auto;padding:25px 27px 38px}.greeting{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.greeting h1{margin:0;font-size:24px;letter-spacing:-.04em}.greeting p{margin:6px 0 0;color:#86949b;font-size:11px}.eyebrow{margin:0 0 5px;color:#159b90;font-size:9px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+        .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric,.panel{border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 2px 7px #18313b06}.metric{padding:15px 16px;min-height:98px}.metric-top{display:flex;align-items:center;justify-content:space-between}.metric-label{color:#75858d;font-size:10px;font-weight:700}.metric-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#d9f7f0;color:#129688}.metric-icon svg{width:15px;height:15px;stroke:currentColor}.metric-icon.navy{background:#e1ebf7;color:#1c4770}.metric-icon.coral{background:#ffe5df;color:#ed6b59}.metric-icon.cyan{background:#ddf6f7;color:#1196a4}.metric-value{margin-top:7px;font-size:25px;font-weight:850;letter-spacing:-.04em}.metric-note{margin-top:2px;color:#2ba67b;font-size:9px}.metric-note.neutral{color:#85949a}
+        .insights{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin-top:14px}.panel{padding:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel h2{margin:0;font-size:12px;font-weight:800}.panel-caption{margin-top:4px;color:#96a1a6;font-size:9px}
+        .pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px}.stage{min-height:43px;padding:9px 11px;color:#fff;position:relative}.stage:first-child{border-radius:7px 0 0 7px;background:#159f95}.stage:nth-child(2){background:#287b9b}.stage:nth-child(3){border-radius:0 7px 7px 0;background:#163e61}.stage-name{font-size:9px;font-weight:800}.stage-count{margin-top:2px;opacity:.85;font-size:9px}
+        .pipeline-track{display:flex;height:7px;overflow:hidden;margin-top:10px;border-radius:99px;background:#edf1f3}.pipeline-track span{height:100%;transition:width .25s}.segment-open{background:#14b8a6}.segment-progress{background:#3996b2}.segment-resolved{background:#183c5b}
+        .breakdown{display:grid;gap:10px;margin-top:14px}.break-row{display:grid;grid-template-columns:95px 1fr 25px;align-items:center;gap:9px;color:#65767d;font-size:9px}.break-track{height:6px;overflow:hidden;border-radius:99px;background:#eef2f4}.break-fill{height:100%;border-radius:99px;background:#17aa9d}.break-row:nth-child(2) .break-fill{background:#3988a9}.break-row:nth-child(3) .break-fill{background:#f07663}.break-row:nth-child(4) .break-fill{background:#47b8c2}
+        .main-grid{display:grid;grid-template-columns:minmax(320px,.88fr) minmax(0,1.12fr);gap:14px;margin-top:14px;align-items:start}
+        .panel-title{margin:0;font-size:14px;font-weight:850}.panel-subtitle{margin:4px 0 0;color:#89979d;font-size:10px}
+        label{display:block;margin-top:13px;color:#53656d;font-size:10px;font-weight:750}input,select,textarea{font:inherit}
+        .field{display:block;width:100%;height:36px;margin-top:5px;padding:0 10px;border:1px solid #e0e7eb;border-radius:7px;background:#fff;color:#30434b;font-size:11px;outline:none}.field:focus{border-color:#14b8a6;box-shadow:0 0 0 3px #14b8a616}.field.textarea{height:auto;min-height:74px;padding:9px 10px;resize:vertical}
+        .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.form-grid .span-two{grid-column:1/-1}
+        .button{border:0;border-radius:7px;padding:10px 13px;background:#138e86;color:white;font-size:10px;font-weight:800;cursor:pointer}.button:hover{background:#0c746f}.button:disabled{opacity:.55;cursor:wait}.message{min-height:15px;margin:7px 0;color:#15866c;font-size:10px}.message.error{color:#be3d50}
+        .ticket-list{display:grid;gap:8px;margin-top:12px}.ticket-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 10px;border:1px solid #edf1f2;border-radius:8px;color:inherit;text-decoration:none;transition:border .15s,background .15s}.ticket-row:hover{border-color:#a6e2da;background:#f8fdfc;text-decoration:none}.ticket-code{color:#168d84;font-size:9px;font-weight:850}.ticket-title{margin-top:3px;color:#293d45;font-size:11px;font-weight:750}.ticket-meta{margin-top:4px;color:#89979d;font-size:9px}.badge{display:inline-block;padding:5px 8px;border-radius:99px;background:#e6f7f3;color:#10877d;font-size:9px;font-weight:800;white-space:nowrap}.badge.progress{background:#fff3dc;color:#ad7418}.badge.resolved{background:#e7f2f8;color:#276485}.empty{padding:24px 12px;color:#829198;text-align:center;font-size:11px}
+        .bottom-note{display:flex;align-items:center;gap:8px;margin-top:13px;color:#87959a;font-size:9px}
+        @media(max-width:1200px){.top-pill{padding:6px}.top-pill span:last-child{display:none}.top-services{flex:.7}.content{padding-left:20px;padding-right:20px}}
+        @media(max-width:950px){.sidebar{width:72px;padding:15px 8px}.main-area{margin-left:72px}.brand{justify-content:center;padding:4px 0 20px}.brand-name,.nav-label,.nav-text,.quick .quick-text,.mini-service span:first-child{display:none}.nav a,.quick a{justify-content:center;padding:10px 5px}.nav a svg,.quick a svg{width:18px;height:18px}.mini-health{padding:10px 7px}.mini-title{justify-content:center}.topbar{padding:0 15px;gap:10px}.top-services{display:none}.profile{margin-left:0}.content{padding:21px 16px}}
+        @media(max-width:660px){.metrics{grid-template-columns:1fr 1fr}.insights,.main-grid{grid-template-columns:1fr}.search{max-width:none}.topbar{min-height:58px}.profile-name,.profile-role{display:none}.greeting h1{font-size:21px}.content{padding:17px 12px}.metric{padding:12px}.metric-value{font-size:22px}}
+        @media(max-width:390px){.sidebar{width:58px}.main-area{margin-left:58px}.metric-label{font-size:9px}.metric-icon{width:27px;height:27px}.form-grid{grid-template-columns:1fr}.form-grid .span-two{grid-column:auto}.content{padding-left:9px;padding-right:9px}}
+        .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+        .sidebar{position:sticky;inset:auto;top:0;height:100vh;transform:none;transition:transform .24s ease;z-index:50}
+        .main-area{min-width:0;margin-left:0}
+        .sidebar-backdrop,.sidebar-close,.menu-toggle,.profile-first{display:none}
+        .menu-toggle{width:44px;height:44px;min-width:44px;align-items:center;justify-content:center;border:1px solid #e4eaed;border-radius:9px;background:#fff;color:#23434c;font-size:23px;line-height:1;cursor:pointer}
+        .sidebar-close{width:44px;height:44px;align-items:center;justify-content:center;margin:0 0 8px auto;border:1px solid #ffffff24;border-radius:9px;background:#ffffff0b;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+        .profile-first{font-size:11px;font-weight:800}
+        @media(max-width:1023px){
+            .app{display:block}
+            .sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,88vw);height:100dvh;padding:14px 13px 15px;overflow-y:auto;transform:translateX(-105%);transition:transform .24s ease;z-index:50}
+            .sidebar.drawer-open{transform:translateX(0)}
+            .sidebar .brand{justify-content:flex-start;padding:4px 9px 18px}
+            .sidebar .brand-name,.sidebar .nav-label,.sidebar .nav-text,.sidebar .quick-text,.sidebar .mini-service span:first-child{display:block}
+            .sidebar .nav a,.sidebar .quick a{justify-content:flex-start;padding:10px 11px;min-height:44px}
+            .sidebar .mini-health{padding:13px 12px}
+            .sidebar .mini-title{justify-content:space-between}
+            .sidebar .mini-service{gap:8px}
+            .sidebar-backdrop{display:block;position:fixed;inset:0;z-index:49;border:0;background:#0f172a80;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+            .sidebar-backdrop.drawer-open{opacity:1;visibility:visible}
+            .sidebar-close{display:flex}
+            .main-area{margin-left:0}
+            .topbar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 12px;min-height:0}
+            .menu-toggle{display:flex}
+            .search{width:100%;max-width:none;min-width:0}
+            .search input{height:44px;font-size:16px}
+            .top-services{grid-column:1/-1;justify-content:flex-start;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;padding:2px 0 5px;overscroll-behavior-x:contain}
+            .top-pill{flex:none}
+            .profile{gap:7px;margin-left:0}
+            .profile-name,.profile-role{display:none}
+            .profile-first{display:block;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+            .profile .button{min-height:44px;padding:9px 10px}
+            .field,input,select,textarea{min-height:44px;font-size:16px}.button{min-height:44px}
+            body.drawer-open{overflow:hidden}
+        }
+        @media(min-width:640px) and (max-width:1023px){
+            .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .content{padding:24px}
+            .main-grid,.insights{grid-template-columns:1fr}
+            .field{font-size:16px}
+        }
+        @media(max-width:639px){
+            .metrics{grid-template-columns:minmax(0,1fr)}
+            .content{padding:17px 14px 28px}
+            .greeting h1{font-size:22px}
+            .metric{min-height:88px}
+            .field,input,select,textarea{min-height:44px;font-size:16px}
+            .field.textarea{min-height:96px}
+            .button{min-height:44px}
+            .form-grid{grid-template-columns:1fr}
+            .form-grid .span-two{grid-column:auto}
+            .panel{padding:15px}
+            .topbar{grid-template-columns:44px minmax(0,1fr) auto}
+            .profile .button{font-size:11px}
+        }
+        @media(min-width:1024px){
+            .sidebar{position:sticky;inset:auto;top:0;transform:none}
+            .sidebar-backdrop,.sidebar-close,.menu-toggle{display:none!important}
+            .topbar{display:flex}
+            .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .insights{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+            .main-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+        }
+        @media(min-width:1280px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    </style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close navigation">&times;</button>
+        <a class="brand" href="dashboard.html"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5 9.2 18 20 6"/></svg></span><span class="brand-name">CampusDesk ICT</span></a>
+        <p class="nav-label">Workspace</p>
+        <nav class="nav">
+            <a class="active" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-text">Dashboard</span></a>
+            <a href="#ticket-list"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 4h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 1 2-2Z"/><path d="M13 8v2m0 4v2"/></svg><span class="nav-text">My Tickets</span></a>
+        </nav>
+        <div class="nav-sep"></div>
+        <p class="nav-label">Quick Actions</p>
+        <div class="quick">
+            <a href="#new-ticket"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span class="quick-text">Report Issue</span></a>
+            <a data-admin href="qr-generator.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v2m-3 3h3v2"/></svg><span class="quick-text">QR Tag Generator</span></a>
+        </div>
+        <div class="sidebar-spacer"></div>
+    </aside>
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+    <div class="main-area">
+        <header class="topbar">
+            <button id="sidebar-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+            <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="ticket-search" type="search" placeholder="Search tickets, labs, assets..."></label>
+            <div class="profile"><span id="avatar" class="avatar">CD</span><div><div id="user-first-name" class="profile-first"></div><div id="user-name" class="profile-name"></div><div id="user-role" class="profile-role"></div></div><button id="logout" class="button" type="button">Logout</button></div>
+        </header>
+        <main class="content">
+            <section class="greeting"><div><p class="eyebrow">Student &amp; Staff Portal</p><h1>Welcome back, <span id="greeting-name">there</span>!</h1><p>Here is what's happening with your ICT requests.</p></div></section>
+            <section class="metrics">
+                <article class="metric"><div class="metric-top"><span class="metric-label">My Total Tickets</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 4h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 1 2-2Z"/></svg></span></div><div id="total-count" class="metric-value">0</div><div class="metric-note">All your submitted requests</div></article>
+                <article class="metric"><div class="metric-top"><span class="metric-label">Open Issues</span><span class="metric-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div id="open-count" class="metric-value">0</div><div class="metric-note neutral">Awaiting ICT support</div></article>
+                <article class="metric"><div class="metric-top"><span class="metric-label">In Progress</span><span class="metric-icon coral"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></span></div><div id="progress-count" class="metric-value">0</div><div class="metric-note neutral">Being worked on</div></article>
+                <article class="metric"><div class="metric-top"><span class="metric-label">Resolved</span><span class="metric-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span></div><div id="resolved-count" class="metric-value">0</div><div class="metric-note">Completed requests</div></article>
+            </section>
+            <section class="insights">
+                <article class="panel"><div class="panel-head"><h2>My Ticket Workflow</h2><span class="panel-caption">Request progress at a glance</span></div>
+                    <div class="pipeline">
+                        <div class="stage"><div class="stage-name">Open</div><div id="stage-open" class="stage-count">0 tickets</div></div>
+                        <div class="stage"><div class="stage-name">In Progress</div><div id="stage-progress" class="stage-count">0 tickets</div></div>
+                        <div class="stage"><div class="stage-name">Resolved</div><div id="stage-resolved" class="stage-count">0 tickets</div></div>
+                    </div>
+                    <div class="pipeline-track"><span id="segment-open" class="segment-open" style="width:0%"></span><span id="segment-progress" class="segment-progress" style="width:0%"></span><span id="segment-resolved" class="segment-resolved" style="width:0%"></span></div>
+                </article>
+                <article class="panel"><div class="panel-head"><h2>Requests by Category</h2><span class="panel-caption">Your tickets</span></div><div id="category-breakdown" class="breakdown"><span class="panel-caption">No requests yet</span></div></article>
+            </section>
+            <section class="main-grid">
+                <article id="new-ticket" class="panel">
+                    <div class="panel-head"><div><h2 class="panel-title">Submit New ICT Ticket</h2><p class="panel-subtitle">Tell our team what needs attention.</p></div><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></div>
+                    <form id="ticket-form">
+                        <div class="form-grid">
+                            <label class="span-two">Issue title<input id="title" class="field" maxlength="160" required placeholder="e.g. Unable to connect to Wi-Fi"></label>
+                            <label>Location<input id="location" class="field" maxlength="200" required placeholder="Building or room"></label>
+                            <label>Category<select id="category" class="field" required><option value="">Select category</option><option>Hardware</option><option>Software</option><option>Network</option><option>Account Access</option><option>Other</option></select></label>
+                            <label>Priority<select id="priority" class="field"><option>Medium</option><option>Low</option><option>High</option></select></label>
+                            <label class="span-two">Description<textarea id="description" class="field textarea" rows="3" maxlength="4000" required placeholder="Add helpful details about the issue..."></textarea></label>
+                        </div>
+                        <p id="form-message" class="message" role="status"></p><button id="submit-ticket" class="button" type="submit">Submit ticket</button>
+                    </form>
+                </article>
+                <article id="ticket-list-panel" class="panel">
+                    <div class="panel-head"><div><h2 class="panel-title">My Submitted Tickets</h2><p class="panel-subtitle">Select a request to see its details and discussion.</p></div><span id="ticket-total-label" class="panel-caption">0 tickets</span></div>
+                    <div id="ticket-list" class="ticket-list"><div class="empty">Loading your tickets...</div></div>
+                    <div class="bottom-note"><span class="live-dot"></span>Ticket updates are loaded live from the helpdesk.</div>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+<script>
+    const API_URL=`http://${window.location.hostname}:5000/api`;
+    const sidebar=document.querySelector(".sidebar"),backdrop=document.getElementById("sidebar-backdrop"),toggle=document.getElementById("sidebar-toggle");
+    function closeDrawer(){sidebar.classList.remove("drawer-open");backdrop.classList.remove("drawer-open");document.body.classList.remove("drawer-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation")}
+    function openDrawer(){sidebar.classList.add("drawer-open");backdrop.classList.add("drawer-open");document.body.classList.add("drawer-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation")}
+    toggle.addEventListener("click",()=>sidebar.classList.contains("drawer-open")?closeDrawer():openDrawer());
+    document.getElementById("sidebar-close").addEventListener("click",closeDrawer);backdrop.addEventListener("click",closeDrawer);
+    sidebar.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{if(innerWidth<1024)closeDrawer()}));
+    document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDrawer()});
+    window.addEventListener("resize",()=>{if(innerWidth>=1024)closeDrawer()});
+    function getUser(){try{return JSON.parse(localStorage.getItem("campusUser"))}catch{localStorage.removeItem("campusUser");return null}}
+    function api(path,options={}){return fetch(`${API_URL}${path}`,{...options,headers:{...(options.body?{"Content-Type":"application/json"}:{}),...options.headers}}).then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||`Request failed (${response.status})`);return data})}
+    function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+    const user=getUser();
+    if(!user?.id||!user.role){window.location.replace("index.html")}else if(user.role==="admin"){window.location.replace("admin.html")}else{
+        const fullName=user.full_name||user.email, initials=fullName.split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase();
+        document.getElementById("user-name").textContent=fullName;document.getElementById("user-first-name").textContent=fullName.split(" ")[0];document.getElementById("user-role").textContent=user.role;document.getElementById("avatar").textContent=initials;document.getElementById("greeting-name").textContent=fullName.split(" ")[0];
+        document.querySelectorAll("[data-admin]").forEach(link=>link.style.display="none");
+        document.getElementById("logout").addEventListener("click",()=>{localStorage.clear();location.href="index.html"});
+        const params=new URLSearchParams(location.search);document.getElementById("location").value=params.get("location")||"";
+        const requestedCategory=params.get("category")||"";
+        if(requestedCategory){const category=document.getElementById("category"),option=[...category.options].find(item=>item.value.toLowerCase()===requestedCategory.toLowerCase());if(option)category.value=option.value;else category.add(new Option(requestedCategory,requestedCategory,true,true))}
+        let tickets=[];
+        function updateMetrics(){
+            const counts={Open:tickets.filter(ticket=>ticket.status==="Open").length,"In Progress":tickets.filter(ticket=>ticket.status==="In Progress").length,Resolved:tickets.filter(ticket=>ticket.status==="Resolved").length};
+            document.getElementById("total-count").textContent=tickets.length;document.getElementById("open-count").textContent=counts.Open;document.getElementById("progress-count").textContent=counts["In Progress"];document.getElementById("resolved-count").textContent=counts.Resolved;
+            document.getElementById("stage-open").textContent=`${counts.Open} tickets`;document.getElementById("stage-progress").textContent=`${counts["In Progress"]} tickets`;document.getElementById("stage-resolved").textContent=`${counts.Resolved} tickets`;
+            const total=tickets.length||1;document.getElementById("segment-open").style.width=`${counts.Open/total*100}%`;document.getElementById("segment-progress").style.width=`${counts["In Progress"]/total*100}%`;document.getElementById("segment-resolved").style.width=`${counts.Resolved/total*100}%`;
+            const groups=tickets.reduce((all,ticket)=>(all[ticket.category]=(all[ticket.category]||0)+1,all),{}),entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+            document.getElementById("category-breakdown").innerHTML=entries.length?entries.slice(0,4).map(([name,count])=>`<div class="break-row"><span>${escapeHTML(name)}</span><div class="break-track"><div class="break-fill" style="width:${count/total*100}%"></div></div><strong>${count}</strong></div>`).join(""):'<span class="panel-caption">No requests yet</span>';
+            document.getElementById("ticket-total-label").textContent=`${tickets.length} ${tickets.length===1?"ticket":"tickets"}`;
+        }
+        function renderTickets(){
+            const query=document.getElementById("ticket-search").value.trim().toLowerCase();
+            const shown=tickets.filter(ticket=>[ticket.ticket_code,ticket.title,ticket.location,ticket.category,ticket.description].some(value=>String(value||"").toLowerCase().includes(query)));
+            document.getElementById("ticket-list").innerHTML=shown.length?shown.map(ticket=>`<a class="ticket-row" href="ticket.html?id=${encodeURIComponent(ticket.id)}"><span><span class="ticket-code">${escapeHTML(ticket.ticket_code)}</span><span class="ticket-title">${escapeHTML(ticket.title)}</span><span class="ticket-meta">${escapeHTML(ticket.location)} &middot; ${escapeHTML(ticket.category)} &middot; ${escapeHTML(ticket.priority)} priority</span></span><span class="badge ${ticket.status==="In Progress"?"progress":ticket.status==="Resolved"?"resolved":""}">${escapeHTML(ticket.status)}</span></a>`).join(""):'<div class="empty">No tickets match your search.</div>';
+        }
+        async function loadTickets(){try{tickets=await api(`/tickets?role=student&user_id=${encodeURIComponent(user.id)}`);updateMetrics();renderTickets()}catch(error){document.getElementById("ticket-list").innerHTML=`<div class="empty">${escapeHTML(error.message)}</div>`}}
+        document.getElementById("ticket-search").addEventListener("input",renderTickets);
+        document.getElementById("ticket-form").addEventListener("submit",async event=>{
+            event.preventDefault();const button=document.getElementById("submit-ticket"),message=document.getElementById("form-message");button.disabled=true;message.className="message";message.textContent="";
+            try{
+                const result=await api("/tickets",{method:"POST",body:JSON.stringify({user_id:user.id,title:document.getElementById("title").value.trim(),description:document.getElementById("description").value.trim(),location:document.getElementById("location").value.trim(),category:document.getElementById("category").value,priority:document.getElementById("priority").value})});
+                event.currentTarget.reset();message.textContent=result.message||"Ticket created successfully.";await loadTickets();message.textContent=result.message||"Ticket created successfully.";
+            }catch(error){message.textContent=error.message;message.className="message error"}finally{button.disabled=false}
+        });
+        loadTickets();
+    }
+</script>
+</body>
+</html>
