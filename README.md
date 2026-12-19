@@ -10,7 +10,7 @@ A lightweight, mobile-responsive IT support desk and ticketing web application d
 * **Mobile-First Responsive UI:** Adapts cleanly across smartphones, tablets, and desktops.
 
 ## Tech Stack
-* **Backend:** Python 3, Flask, Flask-CORS, SQLite
+* **Backend:** Python 3, Flask, Flask-CORS, Supabase (PostgreSQL)
 * **Frontend:** Self-contained HTML5, Tailwind CSS, Vanilla JavaScript, `qrcode.js`
 
 ## Local Setup & Running (Two-Terminal Architecture)
