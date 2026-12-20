@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Tag Generator | CampusDesk ICT</title>
+    <title>QR Tag Generator | JOOUST ICT Helpdesk</title>
     <script src="https://tailwindcss.com"></script>
     <script src="js/qrcode.min.js"></script>
     <style>
@@ -55,13 +55,47 @@
             #sticker{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:15mm;border:0;box-shadow:none}
             .no-print{display:none!important}
         }
+        :root{--side:#0A3D22;--active:#166534;--teal:#EAB308;--bg:#F4F7F5;--line:#DCE5DF;--ink:#173322;--muted:#68786c}
+        body{background:#F4F7F5;color:#173322}
+        .sidebar{background:#0A3D22}
+        .brand{align-items:flex-start;flex-direction:column;gap:8px}
+        .brand-copy{display:grid;min-width:0}
+        .brand-name{font-size:14px;letter-spacing:-.02em}
+        .brand-subtitle{margin-top:3px;color:#c8d8cb;font-size:8px;font-weight:550;letter-spacing:0;line-height:1.35;white-space:normal}
+        .logo-wrap{position:relative;display:grid;width:min(100%,220px);height:auto;flex:0 0 auto;aspect-ratio:658 / 128;place-items:center;overflow:hidden;border:1px solid #DCE5DF;border-radius:6px;background:#fff;color:#0A3D22}
+        .brand-logo{display:block;width:100%;height:100%;padding:0;object-fit:contain}
+        .logo-fallback{display:none;width:100%;height:100%;place-items:center;color:#0A3D22;font-size:15px;font-weight:900;letter-spacing:.03em}
+        .logo-wrap.logo-failed .brand-logo{display:none}
+        .logo-wrap.logo-failed .logo-fallback{display:grid}
+        .avatar{background:#e8f3eb;color:#166534}
+        .menu-toggle{border-color:#DCE5DF;color:#0A3D22}
+        .nav a:hover,.quick a:hover{background:#124B2C;color:#fff}
+        .nav a.active{border-left:3px solid #EAB308;background:#166534;color:#EAB308;padding-left:8px}
+        .nav-label{color:#b4cbb8}
+        .search input:focus,input:focus,select:focus{border-color:#15803D;box-shadow:0 0 0 3px #15803d18}
+        .eyebrow{color:#15803D}
+        .button,.button-wide{background:#15803D}
+        .button:hover,.button-wide:hover{background:#166534}
+        .content a{color:#15803D}
+        .top-pill .dot{background:#22c55e}
+        .top-pill .dot.Degraded{background:#EAB308}
+        .top-pill .dot.Offline{background:#dc3545}
+        .mini-service strong{color:#86efac}
+        .mini-service strong.Degraded{color:#F4D35E}
+        .mini-service strong.Offline{color:#fda4af}
+        .live-dot{background:#22c55e}
+        .sticker-brand{flex-direction:column;gap:7px;color:#0A3D22}
+        .sticker-logo{width:min(100%,290px);height:auto;flex:0 0 auto;aspect-ratio:658 / 128;border-radius:6px}
+        .sticker-logo .logo-fallback{font-size:15px}
+        @media(max-width:950px){.brand-subtitle{display:none}}
+        @media(max-width:1023px){.sidebar .brand-subtitle{display:block}}
     </style>
 </head>
 <body>
 <div class="app">
     <aside class="sidebar">
         <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close navigation">&times;</button>
-        <a class="brand" href="admin.html"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5 9.2 18 20 6"/></svg></span><span class="brand-name">CampusDesk ICT</span></a>
+        <a class="brand" href="admin.html"><span class="logo-wrap"><img class="brand-logo" src="images/jooust-logo.png" alt="JOOUST Logo"><span class="logo-fallback" aria-hidden="true" hidden>JOOUST</span></span><span class="brand-copy"><span class="brand-name">JOOUST ICT Helpdesk</span><small class="brand-subtitle">Directorate of ICT — Bondo Main Campus</small></span></a>
         <p class="nav-label">Workspace</p><nav class="nav">
             <a href="admin.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-text">Dashboard</span></a>
             <a class="active" href="qr-generator.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v2m-3 3h3v2"/></svg><span class="nav-text">QR Tag Generator</span></a>
@@ -76,12 +110,12 @@
     <div class="main-area">
         <header class="topbar"><button id="sidebar-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">&#9776;</button><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="global-search" type="search" placeholder="Search tickets, labs, assets..."></label><div id="top-services" class="top-services"><span class="top-pill">Loading service health...</span></div><div class="profile"><span id="avatar" class="avatar">CD</span><div><div id="user-first-name" class="profile-first"></div><div id="user-name" class="profile-name"></div><div class="profile-role">ICT Administrator</div></div><button id="logout" class="button" type="button">Logout</button></div></header>
         <main class="content">
-            <p class="eyebrow">Campus Assets</p><h1 class="page-title">QR Location &amp; Asset Tags</h1><p class="subtitle">Create printable tags that route campus users to a pre-filled ICT support request.</p>
+            <p class="eyebrow">JOOUST Campus Assets</p><h1 class="page-title">QR Location &amp; Asset Tags</h1><p class="subtitle">Create printable tags that route campus users to a pre-filled ICT support request.</p>
             <div class="layout">
                 <section class="panel no-print"><h2>Tag details</h2><p class="panel-subtitle">Add the location and optional asset to identify.</p>
                     <form id="qr-form">
-                        <label for="building-room">Building / Room<input id="building-room" maxlength="80" placeholder="ICT Lab 1" required></label>
-                        <label for="asset-name">Asset Name <span style="font-weight:500;color:#95a1a6">(optional)</span><input id="asset-name" maxlength="80" placeholder="PC-08"></label>
+                        <label for="building-room">Building / Room<input id="building-room" list="jooust-locations" maxlength="80" placeholder="e.g., SIIS Computer Lab 1" required><datalist id="jooust-locations"><option value="SIIS Computer Lab 1"><option value="Main Library - Ground Floor"><option value="Science Complex - Lecture Room 4"><option value="Admin Block - Registry"></datalist></label>
+                        <label for="asset-name">Asset Name <span style="font-weight:500;color:#95a1a6">(optional)</span><input id="asset-name" maxlength="80" placeholder="e.g., PC 08"></label>
                         <label for="category">Category<select id="category" required><option>Hardware</option><option>Software</option><option>Network</option><option>Account Access</option><option>Other</option></select></label>
                         <p id="qr-error" class="qr-error" role="alert"></p>
                         <button class="button-wide" type="submit">Generate QR Sticker</button>
@@ -89,7 +123,7 @@
                     <p class="message">When scanned, the tag opens the ticket form with its location and category already filled in.</p>
                 </section>
                 <section id="sticker" class="sticker">
-                    <div class="sticker-brand"><span class="sticker-logo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5 9.2 18 20 6"/></svg></span>CampusDesk ICT Helpdesk</div>
+                    <div class="sticker-brand"><span class="logo-wrap sticker-logo"><img class="brand-logo" src="images/jooust-logo.png" alt="JOOUST Logo"><span class="logo-fallback" aria-hidden="true" hidden>JOOUST</span></span>JOOUST ICT Helpdesk</div>
                     <h2 id="sticker-title">Campus support tag</h2><p id="sticker-location" class="sticker-location">Scan to report an issue at this location</p>
                     <div class="qr-frame"><div id="qr-output"><span class="message">Your QR code will appear here.</span></div></div>
                     <p id="qr-url" class="qr-url"></p>
@@ -101,6 +135,7 @@
 </div>
 <script>
     const API_URL=`http://${window.location.hostname}:5000/api`;
+    document.querySelectorAll(".brand-logo").forEach(image=>image.addEventListener("error",()=>{const wrapper=image.closest(".logo-wrap");wrapper.classList.add("logo-failed");wrapper.querySelector(".logo-fallback").hidden=false}));
     const sidebar=document.querySelector(".sidebar"),backdrop=document.getElementById("sidebar-backdrop"),toggle=document.getElementById("sidebar-toggle");
     function closeDrawer(){sidebar.classList.remove("drawer-open");backdrop.classList.remove("drawer-open");document.body.classList.remove("drawer-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation")}
     function openDrawer(){sidebar.classList.add("drawer-open");backdrop.classList.add("drawer-open");document.body.classList.add("drawer-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation")}

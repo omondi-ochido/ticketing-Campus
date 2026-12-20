@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ticket Details | CampusDesk ICT</title>
+    <title>Ticket Details | JOOUST ICT Helpdesk</title>
     <script src="https://tailwindcss.com"></script>
     <style>
         :root{--side:#0f2933;--active:#1b4353;--teal:#14b8a6;--bg:#f4f7f9;--line:#e2e8f0;--ink:#18313b;--muted:#819099}
@@ -48,13 +48,53 @@
         @media(max-width:639px){.content{padding:17px 14px 28px}.page-title{font-size:21px}.panel{padding:15px}.specs{gap:11px}.comment-form textarea{min-height:96px;font-size:16px}.comment-form button,.logout,.button{min-height:44px}.detail-value{font-size:14px}}
         @media(min-width:1024px){.sidebar{position:sticky;inset:auto;top:0;transform:none}.sidebar-backdrop,.sidebar-close,.menu-toggle{display:none!important}.topbar{display:flex}.detail-layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
         @media(min-width:1280px){.content{padding-left:32px;padding-right:32px}}
+        :root{--side:#0A3D22;--active:#166534;--teal:#EAB308;--bg:#F4F7F5;--line:#DCE5DF;--ink:#173322;--muted:#68786c}
+        body{background:#F4F7F5;color:#173322}
+        .sidebar{background:#0A3D22}
+        .brand{align-items:flex-start;flex-direction:column;gap:8px}
+        .brand-copy{display:grid;min-width:0}
+        .brand-name{font-size:14px;letter-spacing:-.02em}
+        .brand-subtitle{margin-top:3px;color:#c8d8cb;font-size:8px;font-weight:550;letter-spacing:0;line-height:1.35;white-space:normal}
+        .logo-wrap{position:relative;display:grid;width:min(100%,220px);height:auto;flex:0 0 auto;aspect-ratio:658 / 128;place-items:center;overflow:hidden;border:1px solid #DCE5DF;border-radius:6px;background:#fff;color:#0A3D22}
+        .brand-logo{display:block;width:100%;height:100%;padding:0;object-fit:contain}
+        .logo-fallback{display:none;width:100%;height:100%;place-items:center;color:#0A3D22;font-size:15px;font-weight:900;letter-spacing:.03em}
+        .logo-wrap.logo-failed .brand-logo{display:none}
+        .logo-wrap.logo-failed .logo-fallback{display:grid}
+        .avatar{background:#e8f3eb;color:#166534}
+        .menu-toggle{border-color:#DCE5DF;color:#0A3D22}
+        .nav a:hover,.quick a:hover{background:#124B2C;color:#fff}
+        .nav a.active{border-left:3px solid #EAB308;background:#166534;color:#EAB308;padding-left:8px}
+        .nav-label{color:#b4cbb8}
+        .search input:focus,.comment-form textarea:focus{border-color:#15803D;box-shadow:0 0 0 3px #15803d18}
+        .eyebrow,.ticket-code,.back:hover{color:#15803D}
+        .button{background:#15803D}
+        .button:hover{background:#166534}
+        .content a:not(.back){color:#15803D}
+        .ticket-code{color:#15803D}
+        .ticket-status{background:#e8f3eb;color:#166534}
+        .ticket-status.progress{background:#fbf1d2;color:#8a5d00}
+        .ticket-status.resolved{background:#e8f3eb;color:#0A3D22}
+        .priority{background:#fbf1d2;color:#8a5d00}
+        .priority.High{background:#ffe5e1;color:#c24e42}
+        .priority.Low{background:#e8f3eb;color:#166534}
+        .comment.staff{border-color:#cfe2d2;background:#f1f8f2}
+        .comment{border-color:#e4ece5;background:#f8faf8}
+        .top-pill .dot{background:#22c55e}
+        .top-pill .dot.Degraded{background:#EAB308}
+        .top-pill .dot.Offline{background:#dc3545}
+        .mini-service strong{color:#86efac}
+        .mini-service strong.Degraded{color:#F4D35E}
+        .mini-service strong.Offline{color:#fda4af}
+        .live-dot{background:#22c55e}
+        @media(max-width:950px){.brand-subtitle{display:none}}
+        @media(max-width:1023px){.sidebar .brand-subtitle{display:block}}
     </style>
 </head>
 <body>
 <div class="app">
     <aside class="sidebar">
         <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close navigation">&times;</button>
-        <a id="brand-link" class="brand" href="dashboard.html"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5 9.2 18 20 6"/></svg></span><span class="brand-name">CampusDesk ICT</span></a>
+        <a id="brand-link" class="brand" href="dashboard.html"><span class="logo-wrap"><img class="brand-logo" src="images/jooust-logo.png" alt="JOOUST Logo"><span class="logo-fallback" aria-hidden="true" hidden>JOOUST</span></span><span class="brand-copy"><span class="brand-name">JOOUST ICT Helpdesk</span><small class="brand-subtitle">Directorate of ICT — Bondo Main Campus</small></span></a>
         <p class="nav-label">Workspace</p><nav class="nav">
             <a id="dashboard-link" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-text">Dashboard</span></a>
             <a class="active" href="#ticket-detail"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 4h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 1 2-2Z"/><path d="M13 8v2m0 4v2"/></svg><span class="nav-text">Ticket Details</span></a>
@@ -84,6 +124,7 @@
 </div>
 <script>
     const API_URL=`http://${window.location.hostname}:5000/api`;
+    document.querySelectorAll(".brand-logo").forEach(image=>image.addEventListener("error",()=>{const wrapper=image.closest(".logo-wrap");wrapper.classList.add("logo-failed");wrapper.querySelector(".logo-fallback").hidden=false}));
     const sidebar=document.querySelector(".sidebar"),backdrop=document.getElementById("sidebar-backdrop"),toggle=document.getElementById("sidebar-toggle");
     function closeDrawer(){sidebar.classList.remove("drawer-open");backdrop.classList.remove("drawer-open");document.body.classList.remove("drawer-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation")}
     function openDrawer(){sidebar.classList.add("drawer-open");backdrop.classList.add("drawer-open");document.body.classList.add("drawer-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation")}

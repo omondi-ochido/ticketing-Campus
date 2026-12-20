@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | CampusDesk ICT</title>
+    <title>Dashboard | JOOUST ICT Helpdesk</title>
     <script src="https://tailwindcss.com"></script>
     <style>
         :root{--side:#0f2933;--active:#1b4353;--teal:#14b8a6;--bg:#f4f7f9;--line:#e2e8f0;--ink:#18313b;--muted:#819099;--white:#fff}
@@ -104,13 +104,58 @@
             .main-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
         }
         @media(min-width:1280px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+        :root{--side:#0A3D22;--active:#166534;--teal:#EAB308;--bg:#F4F7F5;--line:#DCE5DF;--ink:#173322;--muted:#68786c}
+        body{background:#F4F7F5;color:#173322}
+        .sidebar{background:#0A3D22}
+        .brand{align-items:flex-start;flex-direction:column;gap:8px}
+        .brand-copy{display:grid;min-width:0}
+        .brand-name{font-size:14px;letter-spacing:-.02em}
+        .brand-subtitle{margin-top:3px;color:#c8d8cb;font-size:8px;font-weight:550;letter-spacing:0;line-height:1.35;white-space:normal}
+        .logo-wrap{position:relative;display:grid;width:min(100%,220px);height:auto;flex:0 0 auto;aspect-ratio:658 / 128;place-items:center;overflow:hidden;border:1px solid #DCE5DF;border-radius:6px;background:#fff;color:#0A3D22}
+        .brand-logo{display:block;width:100%;height:100%;padding:0;object-fit:contain}
+        .logo-fallback{display:none;width:100%;height:100%;place-items:center;color:#0A3D22;font-size:15px;font-weight:900;letter-spacing:.03em}
+        .logo-wrap.logo-failed .brand-logo{display:none}
+        .logo-wrap.logo-failed .logo-fallback{display:grid}
+        .avatar{background:#e8f3eb;color:#166534}
+        .menu-toggle{border-color:#DCE5DF;color:#0A3D22}
+        .nav a:hover,.quick a:hover{background:#124B2C;color:#fff}
+        .nav a.active{border-left:3px solid #EAB308;background:#166534;color:#EAB308;padding-left:8px}
+        .nav-label{color:#b4cbb8}
+        .search input:focus,.field:focus{border-color:#15803D;box-shadow:0 0 0 3px #15803d18}
+        .eyebrow,.ticket-code{color:#15803D}
+        .metric-icon{background:#e8f3eb;color:#15803D}
+        .metric-icon.navy{background:#fbf4d8;color:#9a6b00}
+        .metric-icon.coral{background:#fcece5;color:#b45428}
+        .metric-icon.cyan{background:#e8f3eb;color:#166534}
+        .metric-note{color:#15803D}
+        .stage:first-child{background:#15803D}
+        .stage:nth-child(2){background:#D97706}
+        .stage:nth-child(3){background:#0A3D22}
+        .segment-open,.break-fill{background:#15803D}
+        .segment-progress{background:#D97706}
+        .segment-resolved{background:#0A3D22}
+        .break-row:nth-child(2) .break-fill{background:#D97706}
+        .break-row:nth-child(3) .break-fill{background:#b45428}
+        .break-row:nth-child(4) .break-fill{background:#70917a}
+        .field:focus{border-color:#15803D}
+        .button{background:#15803D}
+        .button:hover{background:#166534}
+        .content a:not(.ticket-row){color:#15803D}
+        .ticket-row:hover{border-color:#93b69b;background:#f7fbf7}
+        .ticket-code{color:#15803D}
+        .badge{background:#e8f3eb;color:#166534}
+        .badge.progress{background:#fbf1d2;color:#8a5d00}
+        .badge.resolved{background:#e8f3eb;color:#0A3D22}
+        .live-dot{background:#22c55e}
+        @media(max-width:950px){.brand-subtitle{display:none}}
+        @media(max-width:1023px){.sidebar .brand-subtitle{display:block}}
     </style>
 </head>
 <body>
 <div class="app">
     <aside class="sidebar">
         <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close navigation">&times;</button>
-        <a class="brand" href="dashboard.html"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5 9.2 18 20 6"/></svg></span><span class="brand-name">CampusDesk ICT</span></a>
+        <a class="brand" href="dashboard.html"><span class="logo-wrap"><img class="brand-logo" src="images/jooust-logo.png" alt="JOOUST Logo"><span class="logo-fallback" aria-hidden="true" hidden>JOOUST</span></span><span class="brand-copy"><span class="brand-name">JOOUST ICT Helpdesk</span><small class="brand-subtitle">Directorate of ICT — Bondo Main Campus</small></span></a>
         <p class="nav-label">Workspace</p>
         <nav class="nav">
             <a class="active" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-text">Dashboard</span></a>
@@ -156,7 +201,7 @@
                     <form id="ticket-form">
                         <div class="form-grid">
                             <label class="span-two">Issue title<input id="title" class="field" maxlength="160" required placeholder="e.g. Unable to connect to Wi-Fi"></label>
-                            <label>Location<input id="location" class="field" maxlength="200" required placeholder="Building or room"></label>
+                            <label>Location<input id="location" class="field" maxlength="200" required placeholder="e.g., SIIS Computer Lab 1 - PC 08"></label>
                             <label>Category<select id="category" class="field" required><option value="">Select category</option><option>Hardware</option><option>Software</option><option>Network</option><option>Account Access</option><option>Other</option></select></label>
                             <label>Priority<select id="priority" class="field"><option>Medium</option><option>Low</option><option>High</option></select></label>
                             <label class="span-two">Description<textarea id="description" class="field textarea" rows="3" maxlength="4000" required placeholder="Add helpful details about the issue..."></textarea></label>
@@ -175,6 +220,7 @@
 </div>
 <script>
     const API_URL=`http://${window.location.hostname}:5000/api`;
+    document.querySelectorAll(".brand-logo").forEach(image=>image.addEventListener("error",()=>{const wrapper=image.closest(".logo-wrap");wrapper.classList.add("logo-failed");wrapper.querySelector(".logo-fallback").hidden=false}));
     const sidebar=document.querySelector(".sidebar"),backdrop=document.getElementById("sidebar-backdrop"),toggle=document.getElementById("sidebar-toggle");
     function closeDrawer(){sidebar.classList.remove("drawer-open");backdrop.classList.remove("drawer-open");document.body.classList.remove("drawer-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation")}
     function openDrawer(){sidebar.classList.add("drawer-open");backdrop.classList.add("drawer-open");document.body.classList.add("drawer-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close navigation")}
